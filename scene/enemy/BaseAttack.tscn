@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://cxbr55aqhjhe6"]
+
+[ext_resource type="Script" uid="uid://dxr7arbngbvim" path="res://script/base_attack.gd" id="1_85yav"]
+
+[sub_resource type="Gradient" id="Gradient_7lucr"]
+offsets = PackedFloat32Array(0, 0.9166667, 1)
+colors = PackedColorArray(1, 1, 1, 0.19607843, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_nq86y"]
+gradient = SubResource("Gradient_7lucr")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.8478261, 0.17391305)
+metadata/_snap_enabled = true
+metadata/_snap_count = 46
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_d7bn6"]
+radius = 29.0
+
+[node name="Attack" type="Node2D" unique_id=1975695602]
+script = ExtResource("1_85yav")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=104161714]
+texture = SubResource("GradientTexture2D_nq86y")
+
+[node name="Area2D" type="Area2D" parent="Sprite2D" unique_id=689091038]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/Area2D" unique_id=2048240183]
+shape = SubResource("CircleShape2D_d7bn6")

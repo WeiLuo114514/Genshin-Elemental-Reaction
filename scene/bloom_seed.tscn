@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://cqfn6h1rcjl3j"]
+
+[ext_resource type="Script" uid="uid://b2ps2pk4s3rcu" path="res://script/bloom_seed.gd" id="1_a7w3t"]
+
+[sub_resource type="Gradient" id="Gradient_fjxhj"]
+offsets = PackedFloat32Array(0, 0.71666664, 0.8625, 1)
+colors = PackedColorArray(0, 1, 0, 1, 0.24739338, 1, 0.10995261, 0.6846947, 0.6, 1, 0.26666668, 0.32156864, 0, 1, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_4of75"]
+gradient = SubResource("Gradient_fjxhj")
+width = 32
+height = 32
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.8000001, 0.3)
+metadata/_snap_enabled = true
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_a7w3t"]
+
+[node name="BloomSeed" type="Node2D" unique_id=1678365995]
+script = ExtResource("1_a7w3t")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1380334792]
+texture = SubResource("GradientTexture2D_4of75")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=643288472]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1861108631]
+rotation = 0.7853982
+shape = SubResource("CircleShape2D_a7w3t")

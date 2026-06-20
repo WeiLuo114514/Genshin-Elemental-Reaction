@@ -1,0 +1,181 @@
+[gd_scene format=3 uid="uid://bajj3gxw1cwyt"]
+
+[ext_resource type="Script" uid="uid://c7ta8opmjjnyl" path="res://script/base_enemy.gd" id="1_xpb4g"]
+[ext_resource type="Texture2D" uid="uid://c4julgeor3afs" path="res://texture/enemy/冰史莱姆.png" id="2_xpb4g"]
+[ext_resource type="Texture2D" uid="uid://bp278b4vyuxul" path="res://texture/风元素.png" id="3_pknlh"]
+[ext_resource type="Texture2D" uid="uid://c0bfabhysq67s" path="res://texture/岩元素.png" id="4_48hs0"]
+[ext_resource type="Texture2D" uid="uid://fdkidq2gf022" path="res://texture/雷元素.png" id="5_3b04t"]
+[ext_resource type="Texture2D" uid="uid://p8xxfbe55vtg" path="res://texture/草元素.png" id="6_wwje4"]
+[ext_resource type="Texture2D" uid="uid://bysn8pwh6353s" path="res://texture/水元素.png" id="7_xfra3"]
+[ext_resource type="Texture2D" uid="uid://15o1xtxmy1ky" path="res://texture/火元素.png" id="8_71xpa"]
+[ext_resource type="Texture2D" uid="uid://b1av1kipkmknu" path="res://texture/冰元素.png" id="9_q1va1"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_qrceq"]
+radius = 23.0
+height = 64.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qrceq"]
+bg_color = Color(0, 0, 0, 0.5882353)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_buiwf"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(1, 0, 0, 0.4)
+corner_detail = 6
+
+[node name="Enemy" type="Node2D" unique_id=2053884382 node_paths=PackedStringArray("sprite_2d", "area_2d", "collision_shape_2d", "item_container")]
+script = ExtResource("1_xpb4g")
+sprite_2d = NodePath("Sprite2D")
+area_2d = NodePath("Area2D")
+collision_shape_2d = NodePath("Area2D/CollisionShape2D")
+item_container = NodePath("ItemContainer")
+innate_element = 6
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=387327697]
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_xpb4g")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=770106607]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1579675675]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_qrceq")
+
+[node name="ItemContainer" type="HBoxContainer" parent="." unique_id=2012851273]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -151.5
+offset_top = -79.0
+offset_right = 151.5
+offset_bottom = -40.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 1
+
+[node name="风图标" type="TextureRect" parent="ItemContainer" unique_id=1244864620]
+layout_mode = 2
+texture = ExtResource("3_pknlh")
+expand_mode = 3
+
+[node name="风元素量标签" type="Label" parent="ItemContainer/风图标" unique_id=529637291]
+layout_mode = 0
+offset_top = -30.0
+offset_right = 40.0
+offset_bottom = -7.0
+theme_override_colors/font_color = Color(0.40392157, 1, 0.48235294, 1)
+theme_override_constants/outline_size = 10
+text = "9999"
+horizontal_alignment = 1
+
+[node name="岩图标" type="TextureRect" parent="ItemContainer" unique_id=1927579483]
+layout_mode = 2
+texture = ExtResource("4_48hs0")
+expand_mode = 3
+
+[node name="岩元素量标签" type="Label" parent="ItemContainer/岩图标" unique_id=1669805304]
+layout_mode = 0
+offset_top = -30.0
+offset_right = 40.0
+offset_bottom = -7.0
+theme_override_colors/font_color = Color(0.9300142, 0.5383439, 0.18027881, 1)
+theme_override_constants/outline_size = 10
+text = "9999"
+horizontal_alignment = 1
+
+[node name="雷图标" type="TextureRect" parent="ItemContainer" unique_id=1106638823]
+layout_mode = 2
+texture = ExtResource("5_3b04t")
+expand_mode = 3
+
+[node name="雷元素量标签" type="Label" parent="ItemContainer/雷图标" unique_id=1547654188]
+layout_mode = 0
+offset_top = -30.0
+offset_right = 40.0
+offset_bottom = -7.0
+theme_override_colors/font_color = Color(0.92941177, 0.4392157, 1, 1)
+theme_override_constants/outline_size = 10
+text = "9999"
+horizontal_alignment = 1
+
+[node name="草图标" type="TextureRect" parent="ItemContainer" unique_id=698130573]
+layout_mode = 2
+texture = ExtResource("6_wwje4")
+expand_mode = 3
+
+[node name="草元素量标签" type="Label" parent="ItemContainer/草图标" unique_id=1173254616]
+layout_mode = 0
+offset_top = -30.0
+offset_right = 40.0
+offset_bottom = -7.0
+theme_override_colors/font_color = Color(0.43679115, 0.78125364, 0, 1)
+theme_override_constants/outline_size = 10
+text = "9999"
+horizontal_alignment = 1
+
+[node name="水图标" type="TextureRect" parent="ItemContainer" unique_id=102701889]
+layout_mode = 2
+texture = ExtResource("7_xfra3")
+expand_mode = 3
+
+[node name="水元素量标签" type="Label" parent="ItemContainer/水图标" unique_id=161161456]
+layout_mode = 0
+offset_top = -30.0
+offset_right = 40.0
+offset_bottom = -7.0
+theme_override_colors/font_color = Color(0.05490196, 0.31764707, 1, 1)
+theme_override_constants/outline_size = 10
+text = "9999"
+horizontal_alignment = 1
+
+[node name="火图标" type="TextureRect" parent="ItemContainer" unique_id=1206862813]
+layout_mode = 2
+texture = ExtResource("8_71xpa")
+expand_mode = 3
+
+[node name="火元素量标签" type="Label" parent="ItemContainer/火图标" unique_id=1021583930]
+layout_mode = 0
+offset_top = -30.0
+offset_right = 40.0
+offset_bottom = -7.0
+theme_override_colors/font_color = Color(1, 0.31764707, 0, 1)
+theme_override_constants/outline_size = 10
+text = "9999"
+horizontal_alignment = 1
+
+[node name="冰图标" type="TextureRect" parent="ItemContainer" unique_id=1129515389]
+layout_mode = 2
+texture = ExtResource("9_q1va1")
+expand_mode = 3
+
+[node name="冰元素量标签" type="Label" parent="ItemContainer/冰图标" unique_id=445699631]
+layout_mode = 0
+offset_top = -30.0
+offset_right = 40.0
+offset_bottom = -7.0
+theme_override_colors/font_color = Color(0, 1, 0.9607843, 1)
+theme_override_constants/outline_size = 10
+text = "9999"
+horizontal_alignment = 1
+
+[node name="HPbar" type="ProgressBar" parent="." unique_id=478761185]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -54.0
+offset_top = 25.0
+offset_right = 55.0
+offset_bottom = 42.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/background = SubResource("StyleBoxFlat_qrceq")
+theme_override_styles/fill = SubResource("StyleBoxFlat_buiwf")
+show_percentage = false
+
+[node name="EffectNode" type="Node2D" parent="." unique_id=613371404]

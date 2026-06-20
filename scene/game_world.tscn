@@ -1,0 +1,930 @@
+[gd_scene format=3 uid="uid://b2darsujieqv5"]
+
+[ext_resource type="Script" uid="uid://37rleii8ncme" path="res://script/ui.gd" id="1_7typp"]
+[ext_resource type="Script" uid="uid://fe4vuh4y02d0" path="res://script/game_world.gd" id="1_i76n5"]
+[ext_resource type="Script" uid="uid://cldyotmip3xei" path="res://script/background.gd" id="2_mse3g"]
+[ext_resource type="Texture2D" uid="uid://ct2x1fj4xl6wv" path="res://texture/start.png" id="2_w6d1a"]
+[ext_resource type="Texture2D" uid="uid://c3j5oqncrll78" path="res://texture/stop.png" id="3_7lucr"]
+[ext_resource type="PackedScene" uid="uid://bhebmdpmylit3" path="res://scene/enemy/BaseEnemy.tscn" id="4_7lucr"]
+[ext_resource type="Texture2D" uid="uid://c0bfabhysq67s" path="res://texture/岩元素.png" id="5_nipo1"]
+[ext_resource type="Texture2D" uid="uid://bysn8pwh6353s" path="res://texture/水元素.png" id="6_8ccs7"]
+[ext_resource type="Script" uid="uid://mva7ribcr3j7" path="res://script/top_panel.gd" id="6_d7bn6"]
+[ext_resource type="Texture2D" uid="uid://15o1xtxmy1ky" path="res://texture/火元素.png" id="7_x0d8m"]
+[ext_resource type="Texture2D" uid="uid://p8xxfbe55vtg" path="res://texture/草元素.png" id="8_fjxhj"]
+[ext_resource type="Texture2D" uid="uid://fdkidq2gf022" path="res://texture/雷元素.png" id="9_4of75"]
+[ext_resource type="Texture2D" uid="uid://bp278b4vyuxul" path="res://texture/风元素.png" id="10_or8ne"]
+[ext_resource type="Texture2D" uid="uid://b1av1kipkmknu" path="res://texture/冰元素.png" id="13_fjxhj"]
+[ext_resource type="Script" uid="uid://c80icdpyin7iw" path="res://script/more.gd" id="14_4of75"]
+[ext_resource type="PackedScene" uid="uid://bajj3gxw1cwyt" path="res://scene/enemy/冰史莱姆.tscn" id="15_0uqhn"]
+[ext_resource type="PackedScene" uid="uid://7alkmgw33i7q" path="res://scene/enemy/岩史莱姆.tscn" id="16_mse3g"]
+[ext_resource type="PackedScene" uid="uid://b66fsk8tv3lw7" path="res://scene/enemy/水史莱姆.tscn" id="17_r564i"]
+[ext_resource type="PackedScene" uid="uid://didfo3cwpl4eh" path="res://scene/enemy/火史莱姆.tscn" id="18_six7f"]
+[ext_resource type="PackedScene" uid="uid://bt1ylxnw82wnk" path="res://scene/enemy/草史莱姆.tscn" id="19_oapvh"]
+[ext_resource type="PackedScene" uid="uid://dd8a4i6fsmatc" path="res://scene/enemy/雷史莱姆.tscn" id="20_yjhps"]
+[ext_resource type="PackedScene" uid="uid://bwnbj5stmsn1w" path="res://scene/enemy/风史莱姆.tscn" id="21_3k8wh"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eqgbc"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(0, 0, 0, 0.39215687)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7typp"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(0, 0, 0, 0.39215687)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+
+[sub_resource type="Gradient" id="Gradient_fjxhj"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_4of75"]
+gradient = SubResource("Gradient_fjxhj")
+fill = 2
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.90000004, 0.1)
+metadata/_snap_enabled = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fjxhj"]
+content_margin_left = 10.0
+content_margin_top = 5.0
+content_margin_right = 10.0
+content_margin_bottom = 5.0
+bg_color = Color(0, 0, 0, 0.43137255)
+corner_radius_top_left = 8
+corner_radius_bottom_left = 8
+
+[node name="GameWorld" type="Node2D" unique_id=2125025334]
+script = ExtResource("1_i76n5")
+
+[node name="BackGround" type="Node2D" parent="." unique_id=1174362906]
+z_index = -100
+script = ExtResource("2_mse3g")
+bg_color = Color(0.16580781, 0.23260379, 0.13396436, 1)
+
+[node name="Ground" type="Node2D" parent="." unique_id=788211735]
+
+[node name="Enemy" parent="Ground" unique_id=2053884382 instance=ExtResource("4_7lucr")]
+position = Vector2(902, 423)
+
+[node name="Enemy2" parent="Ground" unique_id=2038469197 instance=ExtResource("15_0uqhn")]
+position = Vector2(1789, 785)
+
+[node name="Enemy3" parent="Ground" unique_id=424048733 instance=ExtResource("16_mse3g")]
+position = Vector2(1965, 576)
+
+[node name="Enemy4" parent="Ground" unique_id=1485609947 instance=ExtResource("17_r564i")]
+position = Vector2(1886, 853)
+
+[node name="Enemy5" parent="Ground" unique_id=123253215 instance=ExtResource("18_six7f")]
+position = Vector2(1634, 1017)
+
+[node name="Enemy6" parent="Ground" unique_id=1296799671 instance=ExtResource("19_oapvh")]
+position = Vector2(1943, 953)
+
+[node name="Enemy7" parent="Ground" unique_id=485800639 instance=ExtResource("20_yjhps")]
+position = Vector2(1773, 902)
+
+[node name="Enemy8" parent="Ground" unique_id=602904379 instance=ExtResource("21_3k8wh")]
+position = Vector2(2037, 482)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1860991349]
+offset = Vector2(960, 540)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=322183723]
+
+[node name="UI" type="Control" parent="CanvasLayer" unique_id=83193679]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 1
+script = ExtResource("1_7typp")
+
+[node name="选项提示" type="RichTextLabel" parent="CanvasLayer/UI" unique_id=1076515218]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -960.0
+offset_top = -540.0
+offset_right = 960.0
+offset_bottom = 540.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/default_color = Color(1, 1, 1, 0.19607843)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/normal_font_size = 256
+theme_override_font_sizes/bold_font_size = 256
+theme_override_font_sizes/bold_italics_font_size = 256
+theme_override_font_sizes/italics_font_size = 256
+theme_override_font_sizes/mono_font_size = 256
+bbcode_enabled = true
+text = "选择"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LButtonContainer" type="VBoxContainer" parent="CanvasLayer/UI" unique_id=735781888]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 10.0
+offset_top = -33.0
+offset_right = 50.0
+offset_bottom = 33.0
+grow_vertical = 2
+
+[node name="Select" type="Button" parent="CanvasLayer/UI/LButtonContainer" unique_id=33925249]
+layout_mode = 2
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_eqgbc")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_7typp")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_7typp")
+text = "选择[Q]
+"
+
+[node name="Move" type="Button" parent="CanvasLayer/UI/LButtonContainer" unique_id=1323448113]
+layout_mode = 2
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_eqgbc")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_7typp")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_7typp")
+text = "移动[W]"
+
+[node name="Set" type="Button" parent="CanvasLayer/UI/LButtonContainer" unique_id=1798841522]
+layout_mode = 2
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_eqgbc")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_7typp")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_7typp")
+text = "放置[E]"
+
+[node name="Delete" type="Button" parent="CanvasLayer/UI/LButtonContainer" unique_id=22964813]
+layout_mode = 2
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_eqgbc")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_7typp")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_7typp")
+text = "删除[R]"
+
+[node name="Release" type="Button" parent="CanvasLayer/UI/LButtonContainer" unique_id=370691034]
+layout_mode = 2
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_eqgbc")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_7typp")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_7typp")
+text = "释放[T]"
+
+[node name="RButtonContainer" type="VBoxContainer" parent="CanvasLayer/UI" unique_id=405568904]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -131.0
+offset_top = 177.0
+offset_right = -10.0
+offset_bottom = 289.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="Settings" type="Button" parent="CanvasLayer/UI/RButtonContainer" unique_id=1696609380]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_eqgbc")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_7typp")
+theme_override_styles/hover = SubResource("StyleBoxFlat_7typp")
+text = "更多"
+
+[node name="Statistical" type="Button" parent="CanvasLayer/UI/RButtonContainer" unique_id=657690732]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_eqgbc")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_7typp")
+theme_override_styles/hover = SubResource("StyleBoxFlat_7typp")
+text = "统计[D]"
+
+[node name="Panel" type="Panel" parent="CanvasLayer/UI" unique_id=715813129]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -706.90625
+offset_top = -164.0
+offset_right = 706.90625
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/UI/Panel" unique_id=1398751870]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 5
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/UI/Panel/MarginContainer" unique_id=771088188]
+layout_mode = 2
+alignment = 1
+
+[node name="元素" type="VSplitContainer" parent="CanvasLayer/UI/Panel/MarginContainer/HBoxContainer" unique_id=1488662963]
+layout_mode = 2
+split_offsets = PackedInt32Array(90)
+dragging_enabled = false
+split_offset = 90
+
+[node name="MenuButton" type="MenuButton" parent="CanvasLayer/UI/Panel/MarginContainer/HBoxContainer/元素" unique_id=1492979342]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "元素"
+switch_on_hover = true
+item_count = 8
+popup/item_0/text = "风"
+popup/item_0/id = 0
+popup/item_1/text = "岩"
+popup/item_1/id = 1
+popup/item_2/text = "雷"
+popup/item_2/id = 2
+popup/item_3/text = "草"
+popup/item_3/id = 3
+popup/item_4/text = "水"
+popup/item_4/id = 4
+popup/item_5/text = "火"
+popup/item_5/id = 5
+popup/item_6/text = "冰"
+popup/item_6/id = 6
+popup/item_7/text = "物理"
+popup/item_7/id = 7
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/UI/Panel/MarginContainer/HBoxContainer/元素" unique_id=1810527957]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 24
+theme_override_font_sizes/bold_font_size = 24
+theme_override_font_sizes/bold_italics_font_size = 24
+theme_override_font_sizes/italics_font_size = 24
+theme_override_font_sizes/mono_font_size = 24
+text = "风"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VSeparator" type="VSeparator" parent="CanvasLayer/UI/Panel/MarginContainer/HBoxContainer" unique_id=345073298]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/UI/Panel/MarginContainer/HBoxContainer" unique_id=404822561]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/UI/Panel/MarginContainer/HBoxContainer/MarginContainer" unique_id=1552497807]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/UI/Panel/MarginContainer/HBoxContainer/MarginContainer/VBoxContainer" unique_id=185728168]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/normal_font_size = 24
+theme_override_font_sizes/bold_font_size = 24
+theme_override_font_sizes/bold_italics_font_size = 24
+theme_override_font_sizes/italics_font_size = 24
+theme_override_font_sizes/mono_font_size = 24
+text = "元素强度(按住Ctrl滚动)"
+
+[node name="ProgressBar" type="HSlider" parent="CanvasLayer/UI/Panel/MarginContainer/HBoxContainer/MarginContainer/VBoxContainer" unique_id=974574902]
+custom_minimum_size = Vector2(250, 50)
+layout_mode = 2
+step = 0.5
+value = 50.0
+tick_count = 5
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="CanvasLayer/UI/Panel/MarginContainer/HBoxContainer/MarginContainer/VBoxContainer" unique_id=977017816]
+custom_minimum_size = Vector2(0, 35)
+layout_mode = 2
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/normal_font_size = 24
+theme_override_font_sizes/bold_font_size = 24
+theme_override_font_sizes/bold_italics_font_size = 24
+theme_override_font_sizes/italics_font_size = 24
+theme_override_font_sizes/mono_font_size = 24
+text = "100"
+
+[node name="VSeparator2" type="VSeparator" parent="CanvasLayer/UI/Panel/MarginContainer/HBoxContainer" unique_id=734823597]
+layout_mode = 2
+
+[node name="MarginContainer2" type="MarginContainer" parent="CanvasLayer/UI/Panel/MarginContainer/HBoxContainer" unique_id=1693142603]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/UI/Panel/MarginContainer/HBoxContainer/MarginContainer2" unique_id=1439371228]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/UI/Panel/MarginContainer/HBoxContainer/MarginContainer2/VBoxContainer" unique_id=620414262]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/normal_font_size = 24
+theme_override_font_sizes/bold_font_size = 24
+theme_override_font_sizes/bold_italics_font_size = 24
+theme_override_font_sizes/italics_font_size = 24
+theme_override_font_sizes/mono_font_size = 24
+text = "释放范围(按住alt滚动)"
+
+[node name="ProgressBar" type="HSlider" parent="CanvasLayer/UI/Panel/MarginContainer/HBoxContainer/MarginContainer2/VBoxContainer" unique_id=662868329]
+custom_minimum_size = Vector2(250, 50)
+layout_mode = 2
+step = 0.0
+value = 50.0
+tick_count = 12
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="CanvasLayer/UI/Panel/MarginContainer/HBoxContainer/MarginContainer2/VBoxContainer" unique_id=1876467664]
+custom_minimum_size = Vector2(0, 35)
+layout_mode = 2
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/normal_font_size = 24
+theme_override_font_sizes/bold_font_size = 24
+theme_override_font_sizes/bold_italics_font_size = 24
+theme_override_font_sizes/italics_font_size = 24
+theme_override_font_sizes/mono_font_size = 24
+text = "100"
+
+[node name="VSeparator3" type="VSeparator" parent="CanvasLayer/UI/Panel/MarginContainer/HBoxContainer" unique_id=675771714]
+layout_mode = 2
+
+[node name="MarginContainer3" type="MarginContainer" parent="CanvasLayer/UI/Panel/MarginContainer/HBoxContainer" unique_id=1345495525]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/UI/Panel/MarginContainer/HBoxContainer/MarginContainer3" unique_id=624352302]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/UI/Panel/MarginContainer/HBoxContainer/MarginContainer3/VBoxContainer" unique_id=199122832]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/normal_font_size = 24
+theme_override_font_sizes/bold_font_size = 24
+theme_override_font_sizes/bold_italics_font_size = 24
+theme_override_font_sizes/italics_font_size = 24
+theme_override_font_sizes/mono_font_size = 24
+text = "元素精通"
+
+[node name="ProgressBar" type="HSlider" parent="CanvasLayer/UI/Panel/MarginContainer/HBoxContainer/MarginContainer3/VBoxContainer" unique_id=1834562484]
+custom_minimum_size = Vector2(250, 50)
+layout_mode = 2
+step = 0.0
+value = 50.0
+tick_count = 12
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="CanvasLayer/UI/Panel/MarginContainer/HBoxContainer/MarginContainer3/VBoxContainer" unique_id=1722028593]
+custom_minimum_size = Vector2(0, 35)
+layout_mode = 2
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/normal_font_size = 24
+theme_override_font_sizes/bold_font_size = 24
+theme_override_font_sizes/bold_italics_font_size = 24
+theme_override_font_sizes/italics_font_size = 24
+theme_override_font_sizes/mono_font_size = 24
+text = "100"
+
+[node name="VSeparator4" type="VSeparator" parent="CanvasLayer/UI/Panel/MarginContainer/HBoxContainer" unique_id=1218669262]
+layout_mode = 2
+
+[node name="时间" type="VSplitContainer" parent="CanvasLayer/UI/Panel/MarginContainer/HBoxContainer" unique_id=980736769]
+layout_mode = 2
+split_offsets = PackedInt32Array(90)
+dragging_enabled = false
+split_offset = 90
+
+[node name="MenuButton" type="MenuButton" parent="CanvasLayer/UI/Panel/MarginContainer/HBoxContainer/时间" unique_id=301273184]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "时间缩放"
+switch_on_hover = true
+item_count = 8
+popup/item_0/text = "×3.0"
+popup/item_0/id = 0
+popup/item_1/text = "×2"
+popup/item_1/id = 1
+popup/item_2/text = "×1.5"
+popup/item_2/id = 2
+popup/item_3/text = "×1.0"
+popup/item_3/id = 3
+popup/item_4/text = "×0.5"
+popup/item_4/id = 5
+popup/item_5/text = "×0.25"
+popup/item_5/id = 6
+popup/item_6/text = "×0.1"
+popup/item_6/id = 6
+popup/item_7/text = "×0.01"
+popup/item_7/id = 7
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/UI/Panel/MarginContainer/HBoxContainer/时间" unique_id=762679177]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 24
+theme_override_font_sizes/bold_font_size = 24
+theme_override_font_sizes/bold_italics_font_size = 24
+theme_override_font_sizes/italics_font_size = 24
+theme_override_font_sizes/mono_font_size = 24
+text = "×1.0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VSeparator5" type="VSeparator" parent="CanvasLayer/UI/Panel/MarginContainer/HBoxContainer" unique_id=1488160603]
+layout_mode = 2
+
+[node name="敌人" type="VSplitContainer" parent="CanvasLayer/UI/Panel/MarginContainer/HBoxContainer" unique_id=1386229447]
+layout_mode = 2
+split_offsets = PackedInt32Array(90)
+dragging_enabled = false
+split_offset = 90
+
+[node name="MenuButton" type="MenuButton" parent="CanvasLayer/UI/Panel/MarginContainer/HBoxContainer/敌人" unique_id=920429377]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "放置敌人"
+switch_on_hover = true
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/UI/Panel/MarginContainer/HBoxContainer/敌人" unique_id=923398389]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 24
+theme_override_font_sizes/bold_font_size = 24
+theme_override_font_sizes/bold_italics_font_size = 24
+theme_override_font_sizes/italics_font_size = 24
+theme_override_font_sizes/mono_font_size = 24
+text = "普通木桩"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VSeparator6" type="VSeparator" parent="CanvasLayer/UI/Panel/MarginContainer/HBoxContainer" unique_id=192244786]
+layout_mode = 2
+
+[node name="TextureButton" type="TextureButton" parent="CanvasLayer/UI/Panel/MarginContainer/HBoxContainer" unique_id=1675616299]
+layout_mode = 2
+texture_normal = ExtResource("2_w6d1a")
+texture_pressed = ExtResource("3_7lucr")
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="CanvasLayer/UI" unique_id=302588688]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 50.0
+offset_bottom = 33.0
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 32
+text = "选择"
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/UI/Label" unique_id=616327023]
+modulate = Color(1, 1, 1, 0.5882353)
+layout_mode = 0
+offset_left = 1353.0
+offset_top = 3.0
+offset_right = 1900.0
+offset_bottom = 68.0
+theme_override_constants/outline_size = 2
+text = "你可以选择和查看对象"
+horizontal_alignment = 2
+
+[node name="TopPanel" type="Panel" parent="CanvasLayer/UI" unique_id=1325512048]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -497.5
+offset_right = 497.5
+offset_bottom = 98.0
+grow_horizontal = 2
+script = ExtResource("6_d7bn6")
+
+[node name="释放" type="Control" parent="CanvasLayer/UI/TopPanel" unique_id=1385871700]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/UI/TopPanel/释放" unique_id=297706939]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/UI/TopPanel/释放/MarginContainer" unique_id=1884287014]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Label" type="Label" parent="CanvasLayer/UI/TopPanel/释放/MarginContainer/HBoxContainer" unique_id=207015156]
+layout_mode = 2
+text = "点击数字
+切换元素"
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/UI/TopPanel/释放/MarginContainer/HBoxContainer" unique_id=242719230]
+layout_mode = 2
+texture = ExtResource("10_or8ne")
+expand_mode = 3
+
+[node name="Label" type="Label" parent="CanvasLayer/UI/TopPanel/释放/MarginContainer/HBoxContainer/TextureRect" unique_id=1107156196]
+modulate = Color(1, 1, 1, 0.39215687)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 64
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect2" type="TextureRect" parent="CanvasLayer/UI/TopPanel/释放/MarginContainer/HBoxContainer" unique_id=162615249]
+layout_mode = 2
+texture = ExtResource("5_nipo1")
+expand_mode = 3
+
+[node name="Label" type="Label" parent="CanvasLayer/UI/TopPanel/释放/MarginContainer/HBoxContainer/TextureRect2" unique_id=538184735]
+modulate = Color(1, 1, 1, 0.39215687)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 64
+text = "2"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect3" type="TextureRect" parent="CanvasLayer/UI/TopPanel/释放/MarginContainer/HBoxContainer" unique_id=1616890201]
+layout_mode = 2
+texture = ExtResource("9_4of75")
+expand_mode = 3
+
+[node name="Label" type="Label" parent="CanvasLayer/UI/TopPanel/释放/MarginContainer/HBoxContainer/TextureRect3" unique_id=1156687714]
+modulate = Color(1, 1, 1, 0.39215687)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 64
+text = "3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect4" type="TextureRect" parent="CanvasLayer/UI/TopPanel/释放/MarginContainer/HBoxContainer" unique_id=1619401828]
+layout_mode = 2
+texture = ExtResource("8_fjxhj")
+expand_mode = 3
+
+[node name="Label" type="Label" parent="CanvasLayer/UI/TopPanel/释放/MarginContainer/HBoxContainer/TextureRect4" unique_id=1032073252]
+modulate = Color(1, 1, 1, 0.39215687)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 64
+text = "4"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect5" type="TextureRect" parent="CanvasLayer/UI/TopPanel/释放/MarginContainer/HBoxContainer" unique_id=1023412801]
+layout_mode = 2
+texture = ExtResource("6_8ccs7")
+expand_mode = 3
+
+[node name="Label" type="Label" parent="CanvasLayer/UI/TopPanel/释放/MarginContainer/HBoxContainer/TextureRect5" unique_id=1979187894]
+modulate = Color(1, 1, 1, 0.39215687)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 64
+text = "5"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect6" type="TextureRect" parent="CanvasLayer/UI/TopPanel/释放/MarginContainer/HBoxContainer" unique_id=620762378]
+layout_mode = 2
+texture = ExtResource("7_x0d8m")
+expand_mode = 3
+
+[node name="Label" type="Label" parent="CanvasLayer/UI/TopPanel/释放/MarginContainer/HBoxContainer/TextureRect6" unique_id=717481484]
+modulate = Color(1, 1, 1, 0.39215687)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 64
+text = "6"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect7" type="TextureRect" parent="CanvasLayer/UI/TopPanel/释放/MarginContainer/HBoxContainer" unique_id=446494727]
+layout_mode = 2
+texture = ExtResource("13_fjxhj")
+expand_mode = 3
+
+[node name="Label" type="Label" parent="CanvasLayer/UI/TopPanel/释放/MarginContainer/HBoxContainer/TextureRect7" unique_id=575122031]
+modulate = Color(1, 1, 1, 0.39215687)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 64
+text = "7"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect8" type="TextureRect" parent="CanvasLayer/UI/TopPanel/释放/MarginContainer/HBoxContainer" unique_id=1896440052]
+layout_mode = 2
+texture = SubResource("GradientTexture2D_4of75")
+expand_mode = 3
+
+[node name="Label" type="Label" parent="CanvasLayer/UI/TopPanel/释放/MarginContainer/HBoxContainer/TextureRect8" unique_id=2006817506]
+modulate = Color(1, 1, 1, 0.39215687)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 64
+text = "8"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="选择" type="Control" parent="CanvasLayer/UI/TopPanel" unique_id=1475342953]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/UI/TopPanel/选择" unique_id=514517786]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.5
+offset_right = -285.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/outline_size = 10
+text = "生命值：99999
+元素：无
+"
+
+[node name="maxHPLineEdit" type="LineEdit" parent="CanvasLayer/UI/TopPanel/选择" unique_id=1519965049]
+layout_mode = 0
+offset_left = 742.5
+offset_top = 3.0
+offset_right = 986.0
+offset_bottom = 34.0
+placeholder_text = "修改最大生命值"
+
+[node name="Label" type="Label" parent="CanvasLayer/UI/TopPanel/选择/maxHPLineEdit" unique_id=1779507082]
+layout_mode = 0
+offset_left = -70.0
+offset_top = 2.0
+offset_right = -6.0
+offset_bottom = 28.0
+text = "最大生命"
+
+[node name="curHPLineEdit" type="LineEdit" parent="CanvasLayer/UI/TopPanel/选择" unique_id=109447987]
+layout_mode = 0
+offset_left = 742.5
+offset_top = 35.0
+offset_right = 986.0
+offset_bottom = 66.0
+placeholder_text = "修改当前生命值"
+
+[node name="Label" type="Label" parent="CanvasLayer/UI/TopPanel/选择/curHPLineEdit" unique_id=420437687]
+layout_mode = 0
+offset_left = -70.0
+offset_top = 2.0
+offset_right = -6.0
+offset_bottom = 28.0
+text = "当前生命"
+
+[node name="LevelLineEdit" type="LineEdit" parent="CanvasLayer/UI/TopPanel/选择" unique_id=1451758476]
+layout_mode = 0
+offset_left = 743.5
+offset_top = 65.0
+offset_right = 987.0
+offset_bottom = 96.0
+placeholder_text = "修改敌人等级"
+
+[node name="Label" type="Label" parent="CanvasLayer/UI/TopPanel/选择/LevelLineEdit" unique_id=862504712]
+layout_mode = 0
+offset_left = -70.0
+offset_top = 2.0
+offset_right = -6.0
+offset_bottom = 28.0
+text = "敌人等级"
+
+[node name="移动" type="Control" parent="CanvasLayer/UI/TopPanel" unique_id=360529145]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/UI/TopPanel/移动" unique_id=1061083460]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/outline_size = 10
+text = "当前镜头坐标：(0,0)"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="放置" type="Control" parent="CanvasLayer/UI/TopPanel" unique_id=894295234]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/UI/TopPanel/放置" unique_id=1371584743]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "正在放置：无
+所有敌人：无"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="删除" type="Control" parent="CanvasLayer/UI/TopPanel" unique_id=1410055417]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/UI/TopPanel/删除" unique_id=282778427]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "点击删除实体(不可恢复)"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Log" type="RichTextLabel" parent="CanvasLayer/UI" unique_id=2038110114]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -260.0
+offset_top = -333.0
+offset_right = -10.0
+offset_bottom = 167.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_constants/outline_size = 10
+theme_override_styles/normal = SubResource("StyleBoxFlat_fjxhj")
+bbcode_enabled = true
+text = "反应记录："
+scroll_following = true
+vertical_alignment = 2
+
+[node name="More" type="Panel" parent="CanvasLayer/UI" unique_id=1229478110]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -578.0
+offset_top = -319.0
+offset_right = 578.0
+offset_bottom = 319.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("14_4of75")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/UI/More" unique_id=170153175]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="HBoxContainer" type="HSplitContainer" parent="CanvasLayer/UI/More/VBoxContainer" unique_id=2039778419]
+custom_minimum_size = Vector2(1150, 600)
+layout_mode = 2
+split_offsets = PackedInt32Array(900)
+split_offset = 900
+
+[node name="MoreInfo" type="RichTextLabel" parent="CanvasLayer/UI/More/VBoxContainer/HBoxContainer" unique_id=325880907]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 24
+theme_override_font_sizes/bold_font_size = 32
+bbcode_enabled = true
+vertical_alignment = 2
+
+[node name="cmd" type="RichTextLabel" parent="CanvasLayer/UI/More/VBoxContainer/HBoxContainer" unique_id=361848700]
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 18
+theme_override_font_sizes/bold_font_size = 18
+theme_override_font_sizes/bold_italics_font_size = 18
+theme_override_font_sizes/italics_font_size = 18
+theme_override_font_sizes/mono_font_size = 18
+bbcode_enabled = true
+scroll_following_visible_characters = true
+vertical_alignment = 2
+
+[node name="LineEdit" type="LineEdit" parent="CanvasLayer/UI/More/VBoxContainer" unique_id=1840373369]
+layout_mode = 2
+placeholder_text = "输入指令以操作"
+
+[connection signal="pressed" from="CanvasLayer/UI/LButtonContainer/Select" to="CanvasLayer/UI" method="_set_mode" binds= ["选择"]]
+[connection signal="pressed" from="CanvasLayer/UI/LButtonContainer/Move" to="CanvasLayer/UI" method="_set_mode" binds= ["移动"]]
+[connection signal="pressed" from="CanvasLayer/UI/LButtonContainer/Set" to="CanvasLayer/UI" method="_set_mode" binds= ["放置"]]
+[connection signal="pressed" from="CanvasLayer/UI/LButtonContainer/Delete" to="CanvasLayer/UI" method="_set_mode" binds= ["删除"]]
+[connection signal="pressed" from="CanvasLayer/UI/LButtonContainer/Release" to="CanvasLayer/UI" method="_set_mode" binds= ["释放"]]
+[connection signal="value_changed" from="CanvasLayer/UI/Panel/MarginContainer/HBoxContainer/MarginContainer/VBoxContainer/ProgressBar" to="CanvasLayer/UI" method="元素强度变动"]
+[connection signal="value_changed" from="CanvasLayer/UI/Panel/MarginContainer/HBoxContainer/MarginContainer2/VBoxContainer/ProgressBar" to="CanvasLayer/UI" method="释放范围变动"]
+[connection signal="value_changed" from="CanvasLayer/UI/Panel/MarginContainer/HBoxContainer/MarginContainer3/VBoxContainer/ProgressBar" to="CanvasLayer/UI" method="元素精通变动"]
+[connection signal="text_submitted" from="CanvasLayer/UI/TopPanel/选择/maxHPLineEdit" to="CanvasLayer/UI/TopPanel" method="_on_max_hp_changed"]
+[connection signal="text_submitted" from="CanvasLayer/UI/TopPanel/选择/curHPLineEdit" to="CanvasLayer/UI/TopPanel" method="_on_cur_hp_changed"]
+[connection signal="text_submitted" from="CanvasLayer/UI/TopPanel/选择/LevelLineEdit" to="CanvasLayer/UI/TopPanel" method="_on_level_line_edit_text_submitted"]
+[connection signal="text_submitted" from="CanvasLayer/UI/More/VBoxContainer/LineEdit" to="CanvasLayer/UI/More" method="_on_line_edit_text_submitted"]

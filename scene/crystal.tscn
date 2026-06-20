@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://375gemjihfmi"]
+
+[ext_resource type="Script" uid="uid://c4ubpxrdfsk35" path="res://script/crystal.gd" id="1_ggt6u"]
+
+[sub_resource type="Gradient" id="Gradient_fjxhj"]
+offsets = PackedFloat32Array(0, 0.725, 1)
+colors = PackedColorArray(0.49747366, 0.49747366, 0.49747366, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_4of75"]
+gradient = SubResource("Gradient_fjxhj")
+width = 32
+height = 32
+fill = 2
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.9000001, 0.10000001)
+metadata/_snap_enabled = true
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_or8ne"]
+
+[node name="crystal" type="Node2D" unique_id=832843180]
+script = ExtResource("1_ggt6u")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1099751973]
+rotation = 0.7853982
+texture = SubResource("GradientTexture2D_4of75")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1910386857]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1824517392]
+rotation = 0.7853982
+shape = SubResource("RectangleShape2D_or8ne")

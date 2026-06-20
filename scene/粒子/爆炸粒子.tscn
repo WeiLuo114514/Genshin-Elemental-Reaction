@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://ctdwoc8luxcoc"]
+
+[sub_resource type="Gradient" id="Gradient_2mo6x"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_wt0xy"]
+gradient = SubResource("Gradient_2mo6x")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.8249999, 0.20000002)
+metadata/_snap_enabled = true
+metadata/_snap_count = 40
+
+[sub_resource type="Curve" id="Curve_k7ky3"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.71428573, 0.8084291), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_h1ej5"]
+curve = SubResource("Curve_k7ky3")
+
+[sub_resource type="Curve" id="Curve_b6uiv"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.48095244, 0.44827592), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_084yv"]
+curve = SubResource("Curve_b6uiv")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_j0muu"]
+particle_flag_disable_z = true
+angle_min = 1.0728835e-05
+angle_max = 360.00003
+spread = 180.0
+flatness = 1.0
+initial_velocity_min = 800.0
+initial_velocity_max = 1000.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.19999999
+scale_max = 0.39999998
+scale_curve = SubResource("CurveTexture_084yv")
+alpha_curve = SubResource("CurveTexture_h1ej5")
+
+[node name="爆炸粒子" type="Node2D" unique_id=1744150560]
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=833381888]
+emitting = false
+amount = 24
+texture = SubResource("GradientTexture2D_wt0xy")
+lifetime = 0.45
+one_shot = true
+explosiveness = 0.95
+process_material = SubResource("ParticleProcessMaterial_j0muu")
